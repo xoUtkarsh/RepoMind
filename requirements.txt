@@ -1,0 +1,39 @@
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+# PyTorch and CUDA
+torch==2.7.1+cu118
+
+# LangChain
+langchain
+langchain-core
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+langchain-chroma
+
+# Hugging Face
+transformers
+huggingface-hub
+sentence-transformers
+sentencepiece
+accelerate
+
+# Vector database
+chromadb
+
+# Repository processing
+gitpython
+
+# Backend
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+
+# Utilities
+python-dotenv
+numpy
+scikit-learn
+
+# Testing
+pytest
