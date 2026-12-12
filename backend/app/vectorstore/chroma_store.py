@@ -9,23 +9,27 @@ from langchain_core.embeddings import Embeddings
 class ChromaStore:
 
     def __init__(
-        self,
-        embeddings: Embeddings,
-        collection_name: str,
-        persist_directory: str = "data/chroma_db"
+    self,
+    embeddings: Embeddings,
+    collection_name: str,
+    persist_directory: str = "data/chroma_db",
+    create_if_missing: bool = True
     ):
-        self.persist_directory = Path(persist_directory).resolve()
+        self.persist_directory = Path(
+        persist_directory
+    ).resolve()
 
         self.persist_directory.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        parents=True,
+        exist_ok=True
+    )
 
         self.vector_store = Chroma(
-            collection_name=collection_name,
-            embedding_function=embeddings,
-            persist_directory=str(self.persist_directory)
-        )
+        collection_name=collection_name,
+        embedding_function=embeddings,
+        persist_directory=str(self.persist_directory),
+        create_collection_if_not_exists=create_if_missing
+    )
 
         print(f"ChromaDB initialized: {collection_name}")
 

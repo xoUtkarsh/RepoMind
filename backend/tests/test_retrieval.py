@@ -10,7 +10,7 @@ from backend.app.vectorstore.chroma_store import ChromaStore
 def main():
 
     repo_url = (
-         "https://github.com/ravi2krishna/ecomm"
+         "https://github.com/ketantaluja5/FlightsAndSearchService"
     )
 
     # Step 1: Clone repository

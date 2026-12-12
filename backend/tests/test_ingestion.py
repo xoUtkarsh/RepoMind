@@ -7,7 +7,7 @@ from backend.app.ingestion.file_loader import FileLoader
 def main():
 
     repo_url = (
-        "https://github.com/ravi2krishna/ecomm"
+        "https://github.com/ketantaluja5/FlightsAndSearchService"
     )
 
     # Step 1: Clone repository
