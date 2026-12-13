@@ -126,6 +126,21 @@ http://localhost:8000/docs
 An AI engineering portfolio application designed for
 local, single-user repository analysis.
 
+## Future Work
+
+### Code search and evaluation
+
+- [ ] Use Tree-sitter to split code at function and class boundaries where possible.
+- [ ] Compare code-specific embedding models with MiniLM across multiple repositories and languages.
+- [ ] Evaluate answer correctness and check whether cited lines support each claim.
+- [ ] Explore dependency graphs to answer questions such as “Which callers would a change to this method affect?”
+
+### Performance and access
+
+- [ ] Reuse embeddings for unchanged code across commits while keeping citations tied to the indexed revision.
+- [ ] Stream answers to the chat interface and measure time to first token alongside total response time.
+- [ ] Support private GitHub repositories with per-user authorization checks before indexing and retrieval.
+
 ## Author
 
 Utkarsh Trivedi
