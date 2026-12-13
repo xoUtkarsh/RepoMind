@@ -37,3 +37,4 @@ scikit-learn
 
 # Testing
 pytest
+rank-bm25

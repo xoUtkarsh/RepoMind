@@ -151,6 +151,14 @@ export default function App() {
     setBusy("chat");
     setError("");
 
+    const history = (conversations[collectionId] || [])
+      .filter((message) => message.content.trim())
+      .slice(-6)
+      .map((message) => ({
+        role: message.role,
+        content: message.content.slice(0, 2000)
+      }));
+
     appendMessage(collectionId, {
       role: "user",
       content: currentQuestion
@@ -162,14 +170,16 @@ export default function App() {
       const response = await askQuestion(
         collectionId,
         currentQuestion,
-        topK
+        topK,
+        history
       );
 
       appendMessage(collectionId, {
         role: "assistant",
         content: response.answer,
         sources: response.sources,
-        responseTime: response.response_time
+        responseTime: response.response_time,
+        searchQuery: response.search_query
       });
 
     } catch (err) {

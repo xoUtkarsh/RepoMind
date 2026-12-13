@@ -41,12 +41,18 @@ export const getRepository = async (collectionId) => {
 export const askQuestion = async (
   collectionId,
   question,
-  topK
+  topK,
+  history = [],
+  language = null,
+  filePath = null
 ) => {
   const response = await api.post("/chat", {
     collection_id: collectionId,
-    question: question,
-    top_k: topK
+    question,
+    top_k: topK,
+    history,
+    language,
+    file_path: filePath
   });
 
   return response.data;

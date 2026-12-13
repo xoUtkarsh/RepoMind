@@ -32,7 +32,13 @@ def chat(
         return service.chat(
             collection_id=payload.collection_id,
             question=payload.question,
-            top_k=payload.top_k
+            top_k=payload.top_k,
+            history=[
+                message.model_dump()
+                for message in payload.history
+            ],
+            language=payload.language,
+            file_path=payload.file_path
         )
 
     except LookupError as error:
