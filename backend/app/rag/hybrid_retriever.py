@@ -1,6 +1,8 @@
 import re
 from collections import defaultdict
 
+from langsmith import traceable
+
 from rank_bm25 import BM25Okapi
 from langchain_core.documents import Document
 
@@ -88,6 +90,8 @@ class HybridRetriever:
             for key, value in filters.items()
         )
 
+    
+    @traceable(name="BM25 Retrieval", run_type="retriever")
     def sparse_search(
         self,
         query: str,
@@ -133,7 +137,9 @@ class HybridRetriever:
                 break
 
         return results
-
+    
+    
+    @traceable(name="Dense Retrieval", run_type="retriever")
     def dense_search(
         self,
         query: str,
@@ -160,6 +166,8 @@ class HybridRetriever:
             **search_kwargs
         )
 
+    
+    @traceable(name="Reciprocal Rank Fusion")
     def reciprocal_rank_fusion(
         self,
         ranked_lists: list[list[Document]],
@@ -193,6 +201,8 @@ class HybridRetriever:
             for key in sorted_keys
         ]
 
+    
+    @traceable(name="Hybrid Retrieval", run_type="retriever")
     def retrieve(
         self,
         query: str,

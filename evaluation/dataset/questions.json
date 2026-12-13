@@ -1,0 +1,71 @@
+[
+    {
+        "question": "How does RepoMind clone a GitHub repository?",
+        "expected_files": [
+            "backend/app/ingestion/repository_loader.py"
+        ]
+    },
+    {
+        "question": "How are unsupported source files filtered?",
+        "expected_files": [
+            "backend/app/ingestion/file_loader.py"
+        ]
+    },
+    {
+        "question": "How are source code chunks created?",
+        "expected_files": [
+            "backend/app/ingestion/code_splitter.py"
+        ]
+    },
+    {
+        "question": "How are embeddings generated from source code?",
+        "expected_files": [
+            "backend/app/embeddings/embedding_model.py"
+        ]
+    },
+    {
+        "question": "How does ChromaDB persist document embeddings?",
+        "expected_files": [
+            "backend/app/vectorstore/chroma_store.py"
+        ]
+    },
+    {
+        "question": "How does Reciprocal Rank Fusion combine search results?",
+        "expected_files": [
+            "backend/app/rag/hybrid_retriever.py"
+        ]
+    },
+    {
+        "question": "How does the cross-encoder rerank retrieved documents?",
+        "expected_files": [
+            "backend/app/rag/reranker.py"
+        ]
+    },
+    {
+        "question": "How are conversational follow-up questions rewritten?",
+        "expected_files": [
+            "backend/app/rag/query_rewriter.py"
+        ]
+    },
+    {
+        "question": "How are GitHub source citation URLs generated?",
+        "expected_files": [
+            "backend/app/rag/retriever.py"
+        ]
+    },
+    {
+        "question": "How does the chat REST endpoint validate and process requests?",
+        "expected_files": [
+            "backend/app/api/chat.py",
+            "backend/app/schemas/chat.py",
+            "backend/app/services/repository_service.py"
+        ]
+    },
+    {
+        "question": "How are AI models initialized during FastAPI startup?",
+        "expected_files": [
+            "backend/app/main.py",
+            "backend/app/services/repository_service.py"
+        ]
+    }
+]

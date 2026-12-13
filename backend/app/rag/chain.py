@@ -1,5 +1,7 @@
 from langchain_core.output_parsers import StrOutputParser
 
+from langsmith import traceable
+
 from backend.app.llm.model import LocalLLM
 from backend.app.rag.prompts import RAG_PROMPT
 from backend.app.rag.hybrid_retriever import HybridRetriever
@@ -41,7 +43,9 @@ class RAGChain:
             | llm.get_model()
             | StrOutputParser()
         )
-
+        
+        
+    @traceable(name="RepoMind RAG Pipeline", run_type="chain")
     def invoke(
         self,
         question: str,

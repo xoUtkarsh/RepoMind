@@ -1,6 +1,8 @@
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
+from langsmith import traceable
+
 from backend.app.llm.model import LocalLLM
 
 
@@ -37,6 +39,8 @@ class QueryRewriter:
             | StrOutputParser()
         )
 
+    
+    @traceable(name="Query Rewriting", run_type="chain")
     def rewrite(
         self,
         question: str,

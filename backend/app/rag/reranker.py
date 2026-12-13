@@ -1,6 +1,7 @@
 from sentence_transformers import CrossEncoder
 from langchain_core.documents import Document
 
+from langsmith import traceable
 
 class Reranker:
 
@@ -21,6 +22,8 @@ class Reranker:
 
         print("Reranker loaded successfully")
 
+    
+    @traceable(name="Cross Encoder Reranking", run_type="chain")
     def rerank(
         self,
         query: str,

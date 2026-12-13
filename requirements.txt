@@ -38,3 +38,7 @@ scikit-learn
 # Testing
 pytest
 rank-bm25
+
+
+ragas
+langsmith
